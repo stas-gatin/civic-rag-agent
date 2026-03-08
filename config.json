@@ -1,0 +1,61 @@
+{
+  "datos_path": "data",
+  "chunking": {
+    "child_chunk_size": 384,
+    "child_chunk_overlap": 20,
+    "parent_chunk_size": 1536,
+    "parent_chunk_overlap": 200,
+    "separators": [
+      "\n\n",
+      "\n",
+      ". ",
+      " ",
+      ""
+    ]
+  },
+  "embeddings": {
+    "model_name": "intfloat/multilingual-e5-large",
+    "normalize": true,
+    "batch_size": 64,
+    "device": "mps",
+    "trust_remote_code": true
+  },
+  "reranker": {
+    "enabled": true,
+    "provider": "sentence_transformers",
+    "model_name": "BAAI/bge-reranker-v2-m3",
+    "max_length": 512,
+    "batch_size": 16,
+    "retrieval_top_k": 20,
+    "device": "cpu",
+    "trust_remote_code": true
+  },
+  "database": {
+    "collection_name": "legal_documents",
+    "persist_directory": "./ingestion_langchain/chroma_db"
+  },
+  "ingestion": {
+    "vector_store_batch_size": 100,
+    "supported_extensions": [
+      ".pdf",
+      ".txt",
+      ".PDF",
+      ".TXT",
+      ".docx",
+      ".DOCX"
+    ]
+  },
+  "parser": {
+    "use_ocr": true,
+    "ocr_lang": "spa"
+  },
+  "logging": {
+    "level": "INFO",
+    "log_file": null
+  },
+  "llm": {
+    "bot_name": "civic-rag-agent",
+    "model_name": "gpt-4o-mini",
+    "temperature": 0
+  }
+}

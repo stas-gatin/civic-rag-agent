@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>civic-rag-agent Chat - Multiple Users Interface</title>
+    <!-- Add SEO Best Practices -->
+    <meta name="description"
+        content="AI Brainstorm Conference - A smart agent interface capable of concurrent query resolutions.">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Markdown Rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+    <div class="bg-animation"></div>
+    <!-- Setup Screen -->
+    <div class="setup-container" id="setup-container">
+        <!-- (Keeping setup-card content mostly same but will style it neutral in CSS) -->
+        <div class="setup-card">
+            <div class="avatar-circle setup-avatar">AI</div>
+            <h2>Bienvenido a civic-rag-agent</h2>
+            <p>Seleccione sus preferencias para comenzar.</p>
+
+            <form id="setup-form">
+                <div class="form-group">
+                    <label>Comunidad Autónoma</label>
+                    <select id="region-select" required>
+                        <option value="Andalucía">Andalucía</option>
+                        <option value="Aragón">Aragón</option>
+                        <option value="Canarias">Canarias</option>
+                        <option value="Cantabria">Cantabria</option>
+                        <option value="Castilla y León">Castilla y León</option>
+                        <option value="Castilla-La Mancha">Castilla-La Mancha</option>
+                        <option value="Cataluña">Cataluña</option>
+                        <option value="Ceuta">Ceuta</option>
+                        <option value="Comunidad Foral de Navarra">Comunidad Foral de Navarra</option>
+                        <option value="Comunidad Valenciana">Comunidad Valenciana</option>
+                        <option value="Comunidad de Madrid">Comunidad de Madrid</option>
+                        <option value="Estado">Estado</option>
+                        <option value="Extremadura">Extremadura</option>
+                        <option value="Galicia">Galicia</option>
+                        <option value="Islas Baleares">Islas Baleares</option>
+                        <option value="La Rioja">La Rioja</option>
+                        <option value="Melilla">Melilla</option>
+                        <option value="País Vasco">País Vasco</option>
+                        <option value="Principado de Asturias">Principado de Asturias</option>
+                        <option value="Región de Murcia">Región de Murcia</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Categoría</label>
+                    <select id="category-select" required>
+                        <option value="Salud">Salud</option>
+                        <option value="Educación">Educación</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="start-btn">Comenzar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chat Interface -->
+    <div class="chat-wrapper" id="chat-container" style="display: none;">
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="header-content">
+                <span id="chat-subtitle">civic-rag-agent</span>
+            </div>
+        </header>
+
+        <!-- Message History -->
+        <main class="message-list" id="chatbox">
+            <!-- Messages will be injected here -->
+        </main>
+
+        <!-- Dynamic Predefined Queries -->
+        <div class="query-suggestions-container">
+            <div id="predefined-queries" class="predefined-queries"></div>
+        </div>
+
+        <!-- Input Area -->
+        <footer class="input-container">
+            <div class="input-box-wrapper">
+                <form id="chat-form" class="input-form">
+                    <button type="button" class="attachment-btn" title="Adjuntar archivos">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <textarea id="user-input" placeholder="Pregunta algo a civic-rag-agent..." rows="1"
+                        autocomplete="off"></textarea>
+                    <button type="submit" id="send-button" class="send-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 11L12 6L17 11M12 18V7" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </form>
+                <p class="input-disclaimer">civic-rag-agent puede cometer errores. Verifica la información importante.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Client Logic -->
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
