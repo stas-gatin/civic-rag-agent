@@ -25,6 +25,16 @@ langchain-chroma>=0.1.0
 # LangSmith (optional tooling)
 langsmith>=0.6.7
 
+# LangChain agent / query stack (query_langchain)
+langchain-openai>=0.1.0
+langchain-classic>=0.1.0
+python-dotenv>=1.0.0
+
+# Web application (web_app)
+fastapi>=0.110.0
+uvicorn>=0.29.0
+pydantic>=2.0.0
+
 # LlamaIndex for hierarchical chunking (legacy ingestion/)
 llama-index>=0.9.0
 llama-index-core>=0.9.0

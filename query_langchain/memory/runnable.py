@@ -2,7 +2,7 @@
 from langchain_core.runnables.history import RunnableWithMessageHistory
 from langchain_community.chat_message_histories import ChatMessageHistory
 
-# Простое in-memory хранилище (можно заменить на Redis и т.д.)
+# Simple in-memory store (can be replaced with Redis, etc.)
 store = {}
 
 def get_session_history(session_id: str) -> ChatMessageHistory:
