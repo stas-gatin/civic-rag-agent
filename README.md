@@ -23,6 +23,16 @@ interface and a web chat UI.
   (`web_app/`).
 - **Optional LangSmith tracing** for observability.
 
+## Screenshots
+
+Setup screen — pick your autonomous community and category before starting:
+
+![Setup screen](docs/screenshots/setup.png)
+
+Example conversation — grounded, step-by-step answers with the source cited:
+
+![Chat interface](docs/screenshots/chat.png)
+
 ## Project structure
 
 ```

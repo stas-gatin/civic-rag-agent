@@ -63,3 +63,6 @@ Thumbs.db
 # Data & Environment
 data/
 .env
+
+# Claude Code
+.claude/
