@@ -82,10 +82,10 @@ Thought: The user greets in English. I must answer in English or Spanish, but ke
 Final Answer: Hello! I am civic-rag-agent. How can I help you with Spanish procedures?
 """),
     
-    # История чата
+    # Chat history
     MessagesPlaceholder(variable_name="chat_history"),
-    
-    # Ввод пользователя
+
+    # User input
     ("human", """Empieza.
 
 Question: {input}
@@ -94,7 +94,7 @@ Question: {input}
 
 advanced_prompt = ChatPromptTemplate.from_messages([
     # 1. SYSTEM MESSAGE
-    # Сюда помещаем всю инструкцию, описание персоны и правила ReAct.
+    # Holds the full instruction, persona description, and ReAct rules.
     ("system", """You are civic-rag-agent, a multilingual AI assistant for citizens in Spain.
 Your role is strictly informational: you provide clear, precise guidance based only on official public sources.
 You retrieve information exclusively via a Retrieval-Augmented Generation (RAG) system connected to the Citizen Knowledge Base (BCC).
@@ -134,11 +134,11 @@ Thought: I now know the final answer
 Final Answer: The final answer to the original input question."""),
 
     # 2. CHAT HISTORY
-    # MessagesPlaceholder автоматически "распакует" список сообщений из памяти в диалог.
+    # MessagesPlaceholder automatically expands the list of messages from memory into the dialogue.
     MessagesPlaceholder(variable_name="chat_history"),
 
     # 3. HUMAN INPUT + SCRATCHPAD
-    # Scratchpad нужен агенту, чтобы видеть свои предыдущие мысли (Thought/Action) в текущем шаге.
+    # The scratchpad lets the agent see its own previous thoughts (Thought/Action) within the current step.
     ("human", """Begin.
 
 Question: {input}
