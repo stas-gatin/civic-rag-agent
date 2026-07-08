@@ -149,4 +149,4 @@ Set the `LANGCHAIN_*` variables in `.env` to send traces to
 
 ## License
 
-No license file is included yet. Add one before publishing if you intend to allow reuse.
+Released under the [MIT License](LICENSE).
